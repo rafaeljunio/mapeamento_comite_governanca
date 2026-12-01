@@ -8,9 +8,9 @@ Diagrama em átomo dos Comitês de Governança da Rede de Projetos. HTML, CSS e 
 - **Clique em uma pessoa:** abre o modal com função, escritório, e-mail (com botão de copiar) e outros comitês de que participa.
 
 ## Como executar
-Abra `index.html` no navegador, ou sirva a pasta: `python3 -m http.server 8000` e acesse `http://localhost:8000`.
+Abra `index.html` no navegador — tudo (estilos, dados e script) está nesse único arquivo.
 
-## Arquivos
-- `data.js` — participantes (`comite`, `nome`, `escritorio`, `funcao`, `email`).
-- `app.js` — comitês (nome, rótulo, cor, ângulo na órbita) e geometria no topo do arquivo.
-- `styles.css` — tema claro/escuro e estilos.
+## Personalização (dentro de `index.html`)
+- `<style>` — tema claro/escuro e estilos.
+- `window.MEMBROS_COMITES` — participantes (`comite`, `nome`, `escritorio`, `funcao`, `email`).
+- `COMMITTEES` — nome, rótulo, cor e ângulo de cada comitê na órbita.

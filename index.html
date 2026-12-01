@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rede de Comitês</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <h1>Comitês de Governança da Rede de Projetos</h1>
+    <div class="diagram">
+      <svg id="network" viewBox="125 125 750 750" role="group" aria-label="Diagrama em átomo dos comitês operacionais"></svg>
+    </div>
+    <ul class="legend">
+      <li><span class="dot leader"></span>Líder</li>
+      <li><span class="dot deputy"></span>Suplente</li>
+      <li><span class="dot member"></span>Membro</li>
+      <li>Clique em uma pessoa para ver os dados</li>
+    </ul>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <section class="card" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button class="close" id="mClose" aria-label="Fechar">×</button>
+      <header class="card-head" id="mHead">
+        <div class="avatar" id="mAvatar"></div>
+        <div>
+          <h2 id="mName"></h2>
+          <p id="mCommittee"></p>
+        </div>
+      </header>
+      <dl class="card-body">
+        <div class="row"><div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg>
+        </div><div><dt>Função</dt><dd id="mRole"></dd></div></div>
+        <div class="row"><div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
+        </div><div><dt>Escritório de Projetos</dt><dd id="mOffice"></dd></div></div>
+        <div class="row"><div class="icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div><div><dt>Email</dt><dd id="mEmail"></dd></div></div>
+        <div class="also" id="mAlso" hidden>
+          <p>Também participa de:</p>
+          <ul id="mAlsoList"></ul>
+        </div>
+      </dl>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
